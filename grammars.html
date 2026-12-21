@@ -80,7 +80,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const RE=/([㐀-鿿々〆ヶ]+)（([ぁ-んァ-ヶー・]+)）/g;
 const fmt=s=>esc(s).replace(RE,'<span class="k">$1<span class="r">（$2）</span></span>');
-const say=s=>s.replace(RE,(m,k,r,o)=>/[0-9０-９]/.test(s[o-1]||'')?k:r).replace(/（[^）]*）/g,''); // after digits keep the kanji so 3日/9時/4月 are read correctly
+const say=s=>s.replace(RE,(m,k,r,o)=>/[0-9０-９][かヶ]?$/.test(s.slice(0,o))?k:r).replace(/（[^）]*）/g,''); // after digits keep the kanji so 3日/9時/4月 are read correctly
 let html='<h1>Japanese Grammars <a class="nl" data-n="intro">注</a></h1><div class="note" id="n-intro">'+D.intro.map(p=>'<p>'+fmt(p)+'</p>').join('')+'</div>';
 html+='<section id="ov"><ol>'+D.ov.map(o=>`<li><span class="n">${o[0]}</span><a href="#g${o[0]}">${fmt(o[1])} <span class="st">${o[2]}</span></a><span class="l">${o[3]}</span></li>`).join('')+'</ol></section>';
 const S=[];let nav='<option value="top">Overview</option>';
